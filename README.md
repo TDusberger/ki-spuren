@@ -1,5 +1,7 @@
 # KI-Spuren-Check
 
+Zum Ausprobieren: [ki-spuren.dusberger.com](https://ki-spuren.dusberger.com) – weitere Werkzeuge finden Sie auf [www.dusberger.com](https://www.dusberger.com).
+
 Freies Web-Werkzeug für **https://ki-spuren.dusberger.com**, Teil der Werkzeugsammlung auf www.dusberger.com.
 Es prüft Word-, PowerPoint-, Excel-Dateien und PDFs auf technische Spuren einer automatischen
 Erzeugung – durch Skripte, KI-Umgebungen, Programmbibliotheken oder Konverter.

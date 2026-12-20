@@ -325,6 +325,28 @@ export async function ausfuehren() {
     g.pruefe("Fußzeile: „Verarbeitung lokal im Browser – keine Übertragung, kein Tracking.“, Impressum und Datenschutz auf www.dusberger.com (neuer Tab, noopener)",
       norm(await page.textContent(".fuss__text")) === "Verarbeitung lokal im Browser – keine Übertragung, kein Tracking." &&
         links.map((l) => `${l.text}=${l.href}`).join() === "Impressum=https://www.dusberger.com/impressum/,Datenschutz=https://www.dusberger.com/datenschutz/" && links.every((l) => l.target === "_blank" && l.rel.includes("noopener")), JSON.stringify(links));
+    {
+      // Auftrag 09: Link „Quellcode (MIT)“ neben „Lizenzen“, Adresse aus apps.ts, selber Tab, Kontrast in beiden Schemata
+      const { APPS } = await import("../src/gemeinsam/kopf/apps.ts");
+      const soll = APPS.find((a) => a.id === "ki-spuren").quellcode;
+      const q = await page.$$eval(".fuss a.fuss__quellcode", (l) => l.map((a) => ({ text: a.textContent.trim(), href: a.getAttribute("href"), target: a.getAttribute("target"), rel: a.rel,
+        nachLizenzen: a.previousElementSibling?.id === "lizenzen", hoehe: a.getBoundingClientRect().height })));
+      g.pruefe(`Fußzeile: „Quellcode (MIT)“ direkt nach „Lizenzen“, Link auf ${soll} (aus apps.ts), selber Tab, rel="noopener", Ziel ≥ 44 px`,
+        soll === "https://github.com/TDusberger/ki-spuren" && q.length === 1 && q[0].text === "Quellcode (MIT)" && q[0].href === soll && q[0].target === null && q[0].rel === "noopener" && q[0].nachLizenzen && q[0].hoehe >= 44, JSON.stringify(q));
+      const vorher = await page.evaluate(() => document.documentElement.getAttribute("data-farbschema"));
+      for (const schema of ["dunkel", "hell"]) {
+        const f = await page.evaluate((s) => {
+          document.documentElement.setAttribute("data-farbschema", s);
+          const hex = (c) => "#" + c.match(/\d+/g).slice(0, 3).map((n) => (+n).toString(16).padStart(2, "0")).join("");
+          let e = document.querySelector(".fuss__quellcode"), hg = "rgba(0, 0, 0, 0)";
+          const fg = getComputedStyle(e).color;
+          while (e && /rgba\(0, 0, 0, 0\)|transparent/.test(hg)) { hg = getComputedStyle(e).backgroundColor; e = e.parentElement; }
+          return { fg: hex(fg), hg: hex(hg) };
+        }, schema);
+        g.pruefe(`${schema === "hell" ? "Hell" : "Dunkel"}: „Quellcode (MIT)“ Kontrast ≥ 4,5:1 (${f.fg} auf ${f.hg}: ${kontrast(f.fg, f.hg).toFixed(2)}:1)`, kontrast(f.fg, f.hg) >= 4.5);
+      }
+      await page.evaluate((v) => v === null ? document.documentElement.removeAttribute("data-farbschema") : document.documentElement.setAttribute("data-farbschema", v), vorher);
+    }
     const schriften = await page.evaluate(async () => {
       await document.fonts.ready;
       const stil = (e) => getComputedStyle(e);
