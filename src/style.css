@@ -1,0 +1,327 @@
+/* KI-Spuren-Check – Gestaltung (übernommen aus „Metadaten entfernen“) wie www.dusberger.com (Farben Petrol #0F3B3D / Kupfer #9A5414, Inter und
+   Source Serif 4 lokal, helles und dunkles Farbschema). Keine externen Ressourcen.
+   Farbschema: Standard dunkel (unabhängig von prefers-color-scheme); hell nur bei
+   data-farbschema="hell" am <html> (Schalter der gemeinsamen Kopfleiste, gespeichert im localStorage,
+   vor dem CSS gesetzt von /farbschema.js). Kopfleiste und Menüs: gemeinsames Modul
+   src/gemeinsam/kopf (nicht von Hand ändern). */
+
+@import "./gemeinsam/kopf/kopf.css";
+
+/* ---------- Schriften (Lateinisch-Teilmenge, Fontsource 5.3.0, SIL OFL 1.1) ---------- */
+@font-face { font-family: "Inter"; font-style: normal; font-weight: 400; font-display: swap; src: url("./fonts/inter-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Inter"; font-style: normal; font-weight: 500; font-display: swap; src: url("./fonts/inter-latin-500-normal.woff2") format("woff2"); }
+@font-face { font-family: "Inter"; font-style: normal; font-weight: 600; font-display: swap; src: url("./fonts/inter-latin-600-normal.woff2") format("woff2"); }
+@font-face { font-family: "Source Serif 4"; font-style: normal; font-weight: 400; font-display: swap; src: url("./fonts/source-serif-4-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Source Serif 4"; font-style: normal; font-weight: 600; font-display: swap; src: url("./fonts/source-serif-4-latin-600-normal.woff2") format("woff2"); }
+
+:root {
+  /* Markenfarben wie www.dusberger.com (Petrol & Kupfer) */
+  --petrol: #0f3b3d;
+  --petrol-hover: #164c4e;
+  --petrol-text: #c3d5d3; /* heller Text auf Petrol (8:1) */
+  --kupfer: #9a5414; /* Akzent auf hellem Grund (5,3:1) */
+  --kupfer-hell: #e8b98a; /* Akzent auf Petrol (6,9:1) */
+  --fuss-text: #ffffff;
+  --fuss-link: #c3d5d3;
+  --weiss: #ffffff;
+
+  --hg: #f4f6f5;
+  --flaeche: #ffffff;
+  --flaeche-2: #f8faf9;
+  --text: #1b2423;
+  --text-leise: #55625f;
+  --text-fuss: #55625f;
+  --linie: #d5dedb;
+  --rand: #d5dedb;
+  --akzent: #9a5414;
+  --link: #0f3b3d;
+  --link-hover: #9a5414;
+  --icon-hg: #e3ecea;
+  --icon: #0f3b3d;
+  --knopf-hg: #0f3b3d;
+  --knopf-hg-hover: #164c4e;
+  --knopf-text: #ffffff;
+  --zweit-hg: #ffffff;
+  --zweit-hg-hover: #ffffff;
+  --zweit-rand: #a9bab6;
+  --zweit-text: #0f3b3d;
+  /* Statusfarben bedeutungsgleich: grün = ok, gelb = Warnung/auffällig, rot = deutlich/Ort */
+  --gruen-hg: #e8f4ea;
+  --gruen-text: #23683a;
+  --gruen-rand: #93c9a0;
+  --grau-hg: #e9efed;
+  --grau-text: #55625f;
+  --kupfer-flaeche: #e8b98a;
+  --kupfer-flaeche-text: #0f3b3d;
+  --ort-hg: #fdecea;
+  --ort-rand: #b42318;
+  --ort-text: #8f1d14;
+  --gelb-hg: #fff6d6;
+  --gelb-rand: #e0b53a;
+  --gelb-text: #3d3000;
+  --auswahl-hg: #0f3b3d;
+  --auswahl-text: #ffffff;
+  --schalter-knopf: #ffffff;
+  --fokus: #9a5414;
+  --schatten: 0 10px 30px rgb(15 40 40 / 0.1);
+  --leiste-schatten: 0 -8px 24px rgb(15 40 40 / 0.12);
+
+  --schrift: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --schrift-titel: "Source Serif 4", Georgia, "Times New Roman", serif;
+  /* Wächst auf breiten Bildschirmen mit (bis 1600 px), damit kein schmaler Streifen bleibt */
+  --breite: clamp(960px, 62vw, 1600px);
+  --rand-aussen: clamp(1rem, 4vw, 1.5rem);
+  /* Gemeinsame Kopfleiste bündig mit dem Inhalt */
+  --dk-breite: var(--breite);
+  --dk-rand: var(--rand-aussen);
+  color-scheme: light;
+}
+
+/* Dunkles Schema – Standard, solange nicht „hell“ gewählt ist (unabhängig von prefers-color-scheme).
+   Ein einziger Block; scripts/check-build.mjs prüft das. */
+:root:not([data-farbschema="hell"]) {
+  /* Dunkles Schema wie www.dusberger.com (Kopf- und Fußleiste bleiben Petrol) */
+  --hg: #071a1b;
+  --flaeche: #0c2b2d;
+  --flaeche-2: #0f3234;
+  --text: #e9efed;
+  --text-leise: #a8bcb8;
+  --text-fuss: #a8bcb8;
+  --linie: rgba(195, 213, 211, 0.2);
+  --rand: rgba(195, 213, 211, 0.2);
+  --akzent: #e8b98a;
+  --link: #e8b98a;
+  --link-hover: #f3d3b0;
+  --icon-hg: rgba(232, 185, 138, 0.12);
+  --icon: #e8b98a;
+  --knopf-hg: #e8b98a;
+  --knopf-hg-hover: #f0cba6;
+  --knopf-text: #0f3b3d;
+  --zweit-hg: #0c2b2d;
+  --zweit-hg-hover: #133a3c;
+  --zweit-rand: #5d7774;
+  --zweit-text: #e9efed;
+  --gruen-hg: #12301f;
+  --gruen-text: #9fd8ab;
+  --gruen-rand: #2f6b44;
+  --grau-hg: #133a3c;
+  --grau-text: #a8bcb8;
+  --kupfer-flaeche: #e8b98a;
+  --kupfer-flaeche-text: #0f3b3d;
+  --ort-hg: #3b1714;
+  --ort-rand: #c0473a;
+  --ort-text: #ffb4a8;
+  --gelb-hg: #332a0c;
+  --gelb-rand: #8a6d1f;
+  --gelb-text: #f4d58a;
+  --auswahl-hg: #e8b98a;
+  --auswahl-text: #0f3b3d;
+  --schalter-knopf: #0c2b2d;
+  --fokus: #e8b98a;
+  --schatten: 0 10px 30px rgb(0 0 0 / 0.45);
+  --leiste-schatten: 0 -8px 24px rgb(0 0 0 / 0.45);
+  color-scheme: dark;
+}
+:root:not([data-farbschema="hell"]) ::selection { background: #e8b98a; color: #0f3b3d; }
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body {
+  margin: 0;
+  /* Fußzeile bei kurzem Inhalt am unteren Fensterrand (Inhalt .haupt mit flex: 1); svh: ohne Sprung bei ein- und ausfahrender Browserleiste */
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  background: var(--hg);
+  color: var(--text);
+  font-family: var(--schrift);
+  font-size: 1rem;
+  line-height: 1.55;
+}
+[hidden] { display: none !important; }
+a { color: var(--link); text-underline-offset: 0.18em; }
+a:hover { color: var(--link-hover); }
+:focus-visible { outline: 3px solid var(--fokus); outline-offset: 3px; border-radius: 4px; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.icon { display: block; flex: none; width: 1.25rem; height: 1.25rem; }
+
+.springen { position: absolute; left: 8px; top: -60px; z-index: 30; padding: 12px 16px; background: var(--flaeche); color: var(--link); border-radius: 8px; }
+.springen:focus { top: 8px; }
+
+.haupt, .fuss__innen {
+  width: 100%;
+  max-width: var(--breite);
+  margin-inline: auto;
+  padding-inline: var(--rand-aussen);
+}
+
+/* ---------- Hauptbereich ---------- */
+.haupt { flex: 1; padding-block: 32px 48px; display: flex; flex-direction: column; gap: 24px; }
+.haupt:focus { outline: none; }
+.kopf { display: flex; flex-direction: column; gap: 8px; }
+.kopf__titel { margin: 0; font-family: var(--schrift-titel); font-weight: 600; font-size: clamp(1.75rem, 1.3rem + 2vw, 2.5rem); line-height: 1.15; letter-spacing: -0.02em; }
+@media (min-width: 1600px) { .kopf__titel { font-size: clamp(2.5rem, 0.8rem + 1.7vw, 3.5rem); } }
+.kopf__text { margin: 0; max-width: 46rem; color: var(--text-leise); font-size: clamp(1rem, 0.95rem + 0.25vw, 1.125rem); }
+
+/* ---------- Knöpfe ---------- */
+.knopf {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: 44px; padding: 0 18px; border-radius: 10px;
+  font: inherit; font-size: 15px; font-weight: 600; line-height: 1.2;
+  cursor: pointer; text-decoration: none; border: 1px solid transparent;
+  transition: background-color 0.15s, border-color 0.15s;
+}
+.knopf--haupt { background: var(--knopf-hg); color: var(--knopf-text); }
+.knopf--haupt:hover { background: var(--knopf-hg-hover); color: var(--knopf-text); }
+.knopf--haupt:disabled { opacity: 0.6; cursor: progress; }
+.knopf--gross { min-height: 52px; padding: 0 26px; font-size: 16px; }
+.knopf--zweit { background: var(--zweit-hg); color: var(--zweit-text); border-color: var(--zweit-rand); }
+.knopf--zweit:hover { border-color: var(--zweit-text); color: var(--zweit-text); background: var(--zweit-hg-hover); }
+.knopf--klein { min-height: 44px; padding: 0 14px; font-size: 14px; }
+.knopf .icon { width: 1.125rem; height: 1.125rem; }
+
+/* ---------- Zustand a) leer ---------- */
+.leer { display: flex; flex-direction: column; gap: 20px; }
+.ablage {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px;
+  min-height: 300px; padding: 40px 24px; text-align: center;
+  background: var(--flaeche); border: 2px dashed var(--zweit-rand); border-radius: 20px;
+  cursor: pointer; transition: border-color 0.15s, background-color 0.15s;
+}
+.ablage:hover, .ablage--aktiv { border-color: var(--akzent); background: var(--flaeche-2); }
+.ablage__icon { display: flex; align-items: center; justify-content: center; width: 64px; height: 64px; border-radius: 16px; background: var(--icon-hg); color: var(--icon); }
+.ablage__icon .icon { width: 32px; height: 32px; }
+.ablage__titel { margin: 0; font-family: var(--schrift-titel); font-weight: 600; font-size: clamp(1.25rem, 1.1rem + 0.8vw, 1.625rem); line-height: 1.25; }
+.ablage__klein { margin: 0; font-size: 14px; color: var(--text-leise); }
+.formate { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+.etikett { display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px; border-radius: 999px; background: var(--icon-hg); color: var(--icon); font-size: 14px; font-weight: 600; line-height: 1.3; }
+.lokal { margin: 0; display: flex; justify-content: center; align-items: center; gap: 8px; color: var(--gruen-text); font-weight: 600; text-align: center; }
+
+/* ---------- Übersicht (Befund/Ergebnis) ---------- */
+.arbeit { display: flex; flex-direction: column; gap: 20px; }
+.uebersicht { display: flex; flex-direction: column; gap: 14px; padding: 20px 24px; background: var(--flaeche); border: 1px solid var(--rand); border-radius: 16px; }
+.uebersicht__kopf { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+.uebersicht__titel { margin: 0; font-family: var(--schrift-titel); font-weight: 600; font-size: 22px; line-height: 1.25; }
+.uebersicht__titel:focus { outline: none; }
+.uebersicht__knoepfe { display: flex; flex-wrap: wrap; gap: 8px; }
+.chips { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 999px; font-size: 14px; font-weight: 600; background: var(--grau-hg); color: var(--grau-text); }
+.chip .icon { width: 1rem; height: 1rem; }
+.chip--warn { background: var(--gelb-hg); color: var(--gelb-text); box-shadow: inset 0 0 0 1px var(--gelb-rand); }
+.chip--ok { background: var(--gruen-hg); color: var(--gruen-text); }
+.chip--deutlich { background: var(--ort-hg); color: var(--ort-text); box-shadow: inset 0 0 0 1px var(--ort-rand); }
+.hinweis-inhalt { margin: 0; display: flex; gap: 8px; align-items: flex-start; font-size: 14px; color: var(--text-leise); }
+.hinweis-inhalt .icon { margin-top: 1px; }
+
+/* ---------- Karten ---------- */
+.karten { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 14px; }
+.karte { background: var(--flaeche); border: 1px solid var(--rand); border-radius: 16px; box-shadow: var(--schatten); overflow: hidden; }
+.karte--unauffaellig { border-color: var(--gruen-rand); box-shadow: inset 4px 0 0 var(--gruen-text), var(--schatten); }
+.karte--auffaellig { box-shadow: inset 4px 0 0 var(--gelb-rand), var(--schatten); }
+.karte--deutlich { box-shadow: inset 4px 0 0 var(--ort-rand), var(--schatten); }
+.karte--grau { box-shadow: none; background: var(--flaeche-2); }
+.karte__kopfzeile { display: flex; align-items: stretch; }
+.karte__kopf {
+  flex: 1; min-width: 0; display: flex; align-items: center; gap: 14px;
+  padding: 14px 16px 14px 20px; min-height: 72px;
+  background: none; border: 0; color: inherit; font: inherit; text-align: left; cursor: pointer;
+}
+.karte__kopf:disabled { cursor: default; }
+.karte__kopf:focus-visible { outline-offset: -3px; border-radius: 16px; }
+.karte__typ { flex: none; display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 12px; background: var(--icon-hg); color: var(--icon); }
+.karte__typ .icon { width: 1.375rem; height: 1.375rem; }
+.karte__titel { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.karte__name { font-weight: 600; font-size: 16px; line-height: 1.35; overflow-wrap: anywhere; }
+.karte__meta { font-size: 14px; color: var(--text-leise); }
+.karte__status { flex: none; display: flex; align-items: center; gap: 10px; }
+.pfeil { color: var(--text-leise); transition: transform 0.15s; }
+.karte__kopf[aria-expanded="true"] .pfeil { transform: rotate(90deg); }
+.karte__weg {
+  flex: none; display: flex; align-items: center; justify-content: center; width: 52px;
+  background: none; border: 0; border-left: 1px solid var(--linie); color: var(--text-leise); cursor: pointer;
+}
+.karte__weg:hover { color: var(--akzent); }
+.karte__weg:focus-visible { outline-offset: -3px; }
+
+.status { display: inline-flex; align-items: center; gap: 6px; padding: 4px 11px; border-radius: 999px; font-size: 13px; font-weight: 600; line-height: 1.35; white-space: nowrap; }
+.status .icon { width: 0.95rem; height: 0.95rem; }
+.status--grau { background: var(--grau-hg); color: var(--grau-text); }
+
+.karte__inhalt { display: flex; flex-direction: column; gap: 18px; padding: 4px 20px 20px; border-top: 1px solid var(--linie); padding-top: 18px; }
+.meldung { margin: 0; color: var(--text-leise); font-size: 15px; }
+
+/* Zusammenfassung und Merkmale */
+.zusammenfassung { margin: 0; font-weight: 600; font-size: 18px; line-height: 1.35; }
+.merkmale { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+.merkmal { display: flex; flex-direction: column; gap: 6px; padding: 14px 0; border-top: 1px solid var(--linie); }
+.merkmal:first-child { border-top: 0; padding-top: 4px; }
+.merkmal__kopf { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 12px; }
+.merkmal__titel { margin: 0; font-family: var(--schrift-titel); font-weight: 600; font-size: 16px; line-height: 1.35; }
+.merkmal__ergebnis { margin: 0; font-size: 14px; color: var(--text-leise); overflow-wrap: anywhere; }
+.stufe { display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border-radius: 999px; font-size: 13px; font-weight: 600; line-height: 1.35; white-space: nowrap; }
+.stufe .icon { width: 0.95rem; height: 0.95rem; }
+.stufe--unauffaellig, .status--unauffaellig { background: var(--gruen-hg); color: var(--gruen-text); }
+.stufe--auffaellig, .status--auffaellig { background: var(--gelb-hg); color: var(--gelb-text); box-shadow: inset 0 0 0 1px var(--gelb-rand); }
+.stufe--deutlich, .status--deutlich { background: var(--ort-hg); color: var(--ort-text); box-shadow: inset 0 0 0 1px var(--ort-rand); }
+.funde { list-style: none; margin: 4px 0 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.fund { display: flex; flex-direction: column; gap: 3px; padding: 10px 14px; border-radius: 10px; background: var(--flaeche-2); border: 1px solid var(--linie); border-left-width: 5px; }
+.fund--auffaellig { border-left-color: var(--gelb-rand); }
+.fund--deutlich { border-left-color: var(--ort-rand); }
+.fund p { margin: 0; overflow-wrap: anywhere; }
+.fund__text { font-weight: 600; font-size: 15px; }
+.fund__stelle { font-size: 13px; color: var(--text-leise); }
+.fund__etikett { font-weight: 600; }
+.fund__erklaerung { font-size: 14px; }
+
+/* Fester Hinweis */
+.einordnung { display: flex; flex-direction: column; gap: 8px; padding: 18px 24px; background: var(--flaeche); border: 1px solid var(--rand); border-radius: 16px; font-size: 15px; }
+.einordnung p { margin: 0; }
+.einordnung__titel { margin: 0 0 2px; display: flex; align-items: center; gap: 8px; font-family: var(--schrift-titel); font-weight: 600; font-size: 17px; line-height: 1.3; }
+.einordnung__titel .icon { color: var(--icon); }
+.einordnung__link { color: var(--text-leise); }
+.einordnung__link a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; }
+
+/* ---------- Fußzeile ---------- */
+/* Petrol-Band wie die Kopfleiste. */
+.fuss { margin-top: 24px; background: var(--petrol); color: var(--fuss-text); --fokus: var(--kupfer-hell); }
+.fuss__innen { padding-block: 14px; display: flex; align-items: flex-start; justify-content: space-between; gap: 0 24px; font-size: 15px; }
+.fuss__links { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; }
+.fuss__copy { margin: 0; min-height: 44px; display: flex; align-items: center; color: var(--fuss-text); font-weight: 600; }
+.fuss__text { margin: 0; min-height: 44px; display: flex; align-items: center; gap: 10px; color: var(--fuss-text); }
+.fuss__text .icon { color: var(--kupfer-hell); }
+.fuss__nav { flex: none; display: flex; flex-wrap: wrap; gap: 4px; margin-right: -12px; }
+.fuss__nav a, .lizenzen summary { display: inline-flex; align-items: center; min-height: 44px; color: var(--fuss-link); text-decoration: underline; text-underline-offset: 0.18em; }
+.fuss__nav a { padding: 0 12px; }
+.fuss__nav a:hover, .lizenzen summary:hover { color: var(--kupfer-hell); }
+.lizenzen summary { width: fit-content; min-width: 44px; padding-right: 4px; font-size: 14px; cursor: pointer; }
+.lizenzliste { margin: 4px 0 12px; padding-left: 20px; display: flex; flex-direction: column; gap: 10px; color: var(--fuss-text); }
+.lizenztext { max-height: 220px; overflow: auto; margin: 6px 0 0; padding: 10px; white-space: pre-wrap; font-size: 12px; line-height: 1.45; background: var(--flaeche-2); color: var(--text); border: 1px solid var(--linie); border-radius: 8px; }
+
+/* ---------- Breite Bildschirme ---------- */
+/* Fließtext höchstens ca. 75 Zeichen je Zeile */
+.hinweis-inhalt, .meldung, .einordnung p, .fund__erklaerung, .merkmal__ergebnis { max-width: 75ch; }
+/* Ab 1800 px stehen die Karten in zwei Spalten – Bedienelemente bleiben nah am Text */
+@media (min-width: 1800px) {
+  .karten { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
+}
+
+@media (max-width: 640px) {
+  .haupt { padding-block: 24px 32px; }
+  .ablage { min-height: 240px; padding: 28px 16px; }
+  .uebersicht, .einordnung { padding: 16px; }
+  .karte__kopf { padding: 12px 12px 12px 14px; gap: 10px; flex-wrap: wrap; }
+  .karte__status { width: 100%; padding-left: 54px; justify-content: space-between; }
+  .karte__inhalt { padding: 16px 14px 16px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; }
+}
+
+@media (max-width: 599.98px) {
+  .fuss__innen { flex-direction: column; align-items: stretch; }
+  .fuss__text { align-items: flex-start; padding-block: 10px; }
+  .fuss__text .icon { margin-top: 2px; }
+  .fuss__nav { margin: 0 0 0 -12px; }
+}

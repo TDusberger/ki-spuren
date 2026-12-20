@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8">
+    <script src="/farbschema.js"></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>KI-Spuren-Check – Dusberger · Werkzeuge</title>
+    <meta name="description" content="Word-, PowerPoint-, Excel-Dateien und PDFs auf technische Spuren einer Erzeugung durch Skripte, KI-Werkzeuge oder Konverter prüfen – lokal im Browser, ohne Upload.">
+    <link rel="canonical" href="https://ki-spuren.dusberger.com/">
+    <link rel="preload" href="/src/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/src/fonts/source-serif-4-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="/favicon.ico" sizes="32x32">
+    <meta name="color-scheme" content="light dark">
+    <meta name="theme-color" content="#030c0d">
+    <script type="module" src="/src/main.ts"></script>
+  </head>
+  <body>
+    <a class="springen" href="#haupt">Zum Inhalt springen</a>
+    {{kopf}}
+
+    <main class="haupt" id="haupt" tabindex="-1">
+      <div class="kopf">
+        <h1 class="kopf__titel">KI-Spuren-Check</h1>
+        <p class="kopf__text">Zeigt, ob eine Office-Datei oder PDF technische Spuren einer automatischen Erzeugung trägt – etwa durch ein Skript, ein KI-Werkzeug oder einen Konverter. Geprüft wird die Datei, nicht der Text.</p>
+      </div>
+
+      <!-- Zustand a) leer -->
+      <section class="leer" id="leer" aria-label="Dateien auswählen">
+        <div class="ablage" id="ablage">
+          <span class="ablage__icon" aria-hidden="true">{{icon:hochladen}}</span>
+          <p class="ablage__titel">Dateien hierher ziehen oder auswählen</p>
+          <button type="button" class="knopf knopf--haupt" id="auswaehlen">Dateien auswählen</button>
+          <p class="ablage__klein">Mehrere Dateien auf einmal möglich</p>
+        </div>
+        <input type="file" id="dateiwahl" multiple hidden accept=".docx,.docm,.dotx,.dotm,.pptx,.pptm,.potx,.potm,.ppsx,.ppsm,.xlsx,.xlsm,.xltx,.xltm,.pdf,application/pdf">
+        <ul class="formate" aria-label="Unterstützte Formate">
+          <li class="etikett">Word</li><li class="etikett">PowerPoint</li><li class="etikett">Excel</li><li class="etikett">PDF</li>
+        </ul>
+        <p class="lokal">{{icon:schild}}<span>Ihre Dateien verlassen den Rechner nicht.</span></p>
+      </section>
+
+      <!-- Zustand b) Ergebnis -->
+      <section class="arbeit" id="arbeit" hidden aria-labelledby="arbeit-titel">
+        <div class="uebersicht">
+          <div class="uebersicht__kopf">
+            <h2 class="uebersicht__titel" id="arbeit-titel" tabindex="-1"></h2>
+            <div class="uebersicht__knoepfe">
+              <button type="button" class="knopf knopf--zweit" id="weitere">{{icon:plus}}<span>Weitere Dateien</span></button>
+              <button type="button" class="knopf knopf--zweit" id="neu">Neu beginnen</button>
+            </div>
+          </div>
+          <ul class="chips" id="chips"></ul>
+          <p class="hinweis-inhalt" id="hinweis-inhalt">{{icon:info}}<span>Jedes Merkmal ist unauffällig, auffällig oder deutlich auffällig. Prüfen Sie die Ergebnisse, bevor Sie sie weitergeben oder Schlüsse daraus ziehen.</span></p>
+        </div>
+        <ul class="karten" id="karten"></ul>
+      </section>
+
+      <!-- Fester Hinweis (beide Zustände) -->
+      <aside class="einordnung" id="einordnung" aria-labelledby="einordnung-titel">
+        <h2 class="einordnung__titel" id="einordnung-titel">{{icon:info}}<span>Was die Prüfung zeigt – und was nicht</span></h2>
+        <p>Die Merkmale zeigen, <b>wie</b> eine Datei erzeugt wurde, nicht, <b>wer</b> den Text geschrieben hat. Auch Konverter (LibreOffice, Google Docs, Pages, Exporte aus Fachsoftware) hinterlassen solche Spuren.</p>
+        <p>Wo die Nutzung von KI offengelegt werden muss, ersetzt das Entfernen von Spuren die Offenlegung nicht.</p>
+        <p class="einordnung__link"><a href="https://metadaten.dusberger.com" id="link-metadaten">Metadaten neutralisieren</a><span> – Autor, Programm, Zeiten und weitere Angaben mit dem Werkzeug „Metadaten entfernen“ aus Dateien löschen.</span></p>
+      </aside>
+    </main>
+
+    <footer class="fuss">
+      <div class="fuss__innen">
+        <div class="fuss__links">
+          <p class="fuss__copy">© {{jahr}} Thorsten Dusberger</p>
+          <p class="fuss__text">{{icon:schloss}}<span>Verarbeitung lokal im Browser – keine Übertragung, kein Tracking.</span></p>
+          <details class="lizenzen" id="lizenzen">
+            <summary>Lizenzen</summary>
+            {{lizenzen}}
+          </details>
+        </div>
+        <nav class="fuss__nav" aria-label="Rechtliches">
+          <a href="https://www.dusberger.com/impressum/" target="_blank" rel="noopener">Impressum</a>
+          <a href="https://www.dusberger.com/datenschutz/" target="_blank" rel="noopener">Datenschutz</a>
+        </nav>
+      </div>
+    </footer>
+    <div class="sr-only" id="ansage" aria-live="polite"></div>
+  </body>
+</html>
