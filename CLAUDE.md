@@ -20,7 +20,8 @@ Werkzeug für https://ki-spuren.dusberger.com. Vorlage für Technik, Aufbau, Des
   fälscht** oder Dateien verändert – dafür verlinkt die Seite metadaten.dusberger.com.
 - **Schwellen** immer relativ zum Umfang; ein neues Merkmal nur, wenn es belastbar ist (echtes Office
   schreibt es immer bzw. nie) und mit Testdatei aus echtem Office **und** aus einem Skript belegt.
-- **Design** wie ../metadaten: Petrol #0F3B3D, Kupfer #9A5414, nur **helles Erscheinungsbild**
+- **Design** wie www.dusberger.com (Auftrag 10, Referenz `../dusberger-com/src/style.css`): Schieferblau #1F3A5F,
+  Text #151A23/#394150, Nebentext #5D6574, Flächen #E8EDF3/#D5DEEA, Grund #F2F3F2, nur **helles Erscheinungsbild**
   (seit Auftrag 09 der Startseite kein Dunkelmodus mehr: kein `data-farbschema`, kein
   `farbschema.js`, kein `prefers-color-scheme`; prüft `scripts/check-build.mjs`). **Kopfleiste** (Logo
   „Schlüsselloch“, Marke „Dusberger · Tools“, „Werkzeuge ▾“, Quellcode → eigenes Repository, Über mich,
@@ -29,7 +30,7 @@ Werkzeug für https://ki-spuren.dusberger.com. Vorlage für Technik, Aufbau, Des
   (`npm run kopf-verteilen` dort), hier **nie von Hand ändern** (Prüfsumme in Build und Test);
   Änderungswünsche dort umsetzen, lokale Ergänzungen nur im eigenen CSS. Fußzeile: © Jahr Thorsten
   Dusberger, Satz „Verarbeitung lokal …“, Lizenzen, Impressum, Datenschutz. Inhaltsbreite wächst bis
-  1600 px. Schriften lokal (Überschriften Source Serif 4 nur 400/600, Marke der Kopfleiste Outfit 500,
+  1600 px. Schriften lokal (Überschriften und Marke in Outfit 300/500,
   alles andere Inter 400/500/600), Zielgrößen ≥ 44 px, Kontrast ≥ 4,5:1.
 
 ## Tests

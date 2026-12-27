@@ -114,8 +114,8 @@ async function ruhig(page) {
 function schemaFarben() {
   const sichtbar = (e) => e.getClientRects().length > 0 && getComputedStyle(e).visibility !== "hidden";
   const karte = [...document.querySelectorAll(".ablage, .uebersicht, .karte")].find(sichtbar);
-  const HELL_FLAECHEN = ["rgb(255, 255, 255)", "rgb(244, 246, 245)", "rgb(248, 250, 249)", "rgb(227, 236, 234)", "rgb(232, 244, 234)", "rgb(255, 246, 214)", "rgb(253, 236, 234)", "rgb(233, 239, 237)"];
-  const HELL_TEXTE = ["rgb(27, 36, 35)", "rgb(85, 98, 95)"];
+  const HELL_FLAECHEN = ["rgb(255, 255, 255)", "rgb(242, 243, 242)", "rgb(247, 248, 250)", "rgb(232, 237, 243)", "rgb(232, 244, 234)", "rgb(255, 246, 214)", "rgb(253, 236, 234)"];
+  const HELL_TEXTE = ["rgb(21, 26, 35)", "rgb(93, 101, 116)"];
   const name = (e) => (typeof e.className === "string" && e.className ? "." + e.className.split(" ")[0] : e.tagName.toLowerCase());
   const hellReste = [];
   for (const e of document.querySelectorAll("body, body *")) {
@@ -149,7 +149,7 @@ function fokusMessen(sel) {
 
 /** Logo, nur helles Erscheinungsbild (früherer Hell/Dunkel-Wert wird gelöscht, ohne JS), Fokusring, breite Bildschirme. */
 async function farbschemaUndBreite(g, browser, basis, ergebnisLaden) {
-  const HELL_HG = "rgb(244, 246, 245)";
+  const HELL_HG = "rgb(242, 243, 242)";
   const zustand = (pg) => pg.evaluate(() => ({
     attr: document.documentElement.getAttribute("data-farbschema"),
     hg: getComputedStyle(document.body).backgroundColor,
@@ -315,12 +315,12 @@ export async function ausfuehren() {
         geladen: [...document.fonts].filter((f) => f.status === "loaded").map((f) => `${f.family.replaceAll('"', "")} ${f.weight}`),
       };
     });
-    g.pruefe("Schriften: Überschriften des Werkzeugs in Source Serif 4 (nur 400/600), Text in Inter, Marke der Kopfleiste in Outfit 500 (lokal), kein Space Grotesk",
-      schriften.titel.some((s) => /^Source Serif 4 (400|600)$/.test(s)) && schriften.titel.every((s) => /^(Source Serif 4 (400|600)|Outfit 500)$/.test(s)) && schriften.text === "Inter" &&
-        schriften.geladen.includes("Source Serif 4 600") && schriften.geladen.includes("Outfit 500") && !schriften.geladen.some((s) => /Space Grotesk/.test(s)), JSON.stringify(schriften));
+    g.pruefe("Schriften wie auf der Startseite: Überschriften in Outfit (300 Seitentitel, 500 sonst), Text in Inter, alles lokal; kein Source Serif 4, kein Space Grotesk",
+      schriften.titel.every((s) => /^Outfit (300|500)$/.test(s)) && schriften.titel.includes("Outfit 300") && schriften.text === "Inter" &&
+        schriften.geladen.includes("Outfit 300") && schriften.geladen.includes("Outfit 500") && !schriften.geladen.some((s) => /Space Grotesk|Source Serif/.test(s)), JSON.stringify(schriften));
     await page.click("#lizenzen > summary");
     const liz = await page.textContent("#lizenzen");
-    g.pruefe("Lizenzen: fflate, Inter, Source Serif 4, Outfit mit Lizenztext", ["fflate", "Inter", "Source Serif 4", "Outfit"].every((n) => liz.includes(n)) && /Permission is hereby granted/.test(liz) && /SIL OPEN FONT LICENSE/i.test(liz));
+    g.pruefe("Lizenzen: fflate, Inter, Outfit mit Lizenztext; kein Source Serif 4 mehr", ["fflate", "Inter", "Outfit"].every((n) => liz.includes(n)) && /Permission is hereby granted/.test(liz) && /SIL OPEN FONT LICENSE/i.test(liz));
     await page.click("#lizenzen > summary");
 
     g.abschnitt("Ergebnis für wenige Dateien (aufgeklappt)");
@@ -413,7 +413,7 @@ export async function ausfuehren() {
           const sf = await pg.evaluate(schemaFarben);
           {
             g.pruefe(`${tag} ${zustand}: dunkles System – trotzdem hell (Seite #f4f6f5, Karten #ffffff, Text #1b2423, color-scheme „light“)`,
-              sf.attr === null && sf.farbschema === "light" && sf.hg === "rgb(244, 246, 245)" && sf.karte === "rgb(255, 255, 255)" && sf.text === "rgb(27, 36, 35)", JSON.stringify({ ...sf, hellReste: sf.hellReste.length }));
+              sf.attr === null && sf.farbschema === "light" && sf.hg === "rgb(242, 243, 242)" && sf.karte === "rgb(255, 255, 255)" && sf.text === "rgb(21, 26, 35)", JSON.stringify({ ...sf, hellReste: sf.hellReste.length }));
           }
           const ueberlauf = await pg.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
           const klein = await pg.evaluate(kleineZiele);

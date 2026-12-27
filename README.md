@@ -78,7 +78,7 @@ src/gemeinsam/kopf/       Gemeinsame Kopfleiste aller Seiten (Logo, „Dusberger
                           Kontakt, Vollbild-Menü; mitlaufend: beim Herunterscrollen aus-, beim Hochscrollen eingeblendet;
                           Knopf „Nach oben“ nach mehr als einer Fensterhöhe). Kopie aus ../dusberger-com („npm run kopf-verteilen“) – hier NICHT
                           ändern; PRUEFSUMME.txt wird in Build und Test geprüft
-src/icons.ts, src/style.css    wie ../metadaten (Petrol & Kupfer, nur hell, Schriften lokal)
+src/icons.ts, src/style.css    wie ../metadaten (Schieferblau wie die Startseite, Überschriften in Outfit, nur hell, Schriften lokal)
 vite.config.ts            Build; Kopfleiste, Jahr, Symbole und Lizenztexte in index.html
 scripts/check-build.mjs   dist/: keine externen Ressourcen, CSP-tauglich, genau ein Skript, keine Download-Funktion
 vercel.json               Header, CSP (connect-src 'none'), Cache-Regeln – identisch zu ../metadaten
@@ -154,4 +154,4 @@ Copyright 2026 Thorsten Dusberger.
 - Fremdbestandteile behalten ihre eigenen Lizenzen; die Texte stehen im Repository und in der
   ausgelieferten Seite unter „Lizenzen“:
   - fflate (MIT) – Lizenztext wird beim Build aus `node_modules` in die Seite übernommen.
-  - Schriften Inter und Source Serif 4 – SIL Open Font License 1.1 (`src/fonts/OFL-*.txt`).
+  - Schriften Inter und Outfit – SIL Open Font License 1.1 (`src/fonts/OFL-*.txt`).
