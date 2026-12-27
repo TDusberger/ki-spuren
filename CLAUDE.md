@@ -20,20 +20,17 @@ Werkzeug für https://ki-spuren.dusberger.com. Vorlage für Technik, Aufbau, Des
   fälscht** oder Dateien verändert – dafür verlinkt die Seite metadaten.dusberger.com.
 - **Schwellen** immer relativ zum Umfang; ein neues Merkmal nur, wenn es belastbar ist (echtes Office
   schreibt es immer bzw. nie) und mit Testdatei aus echtem Office **und** aus einem Skript belegt.
-- **Design** wie ../metadaten und www.dusberger.com: Petrol #0F3B3D, Kupfer #9A5414 (auf Petrol
-  #E8B98A). **Kopfleiste** (Logo „Schlüsselloch“, „Werkzeuge ▾“, Über mich, Kontakt, Hell/Dunkel,
-  Vollbild-Menü unter 1000 px) kommt aus dem gemeinsamen Modul `src/gemeinsam/kopf/` – Kopie aus
-  `../dusberger-com/gemeinsam/kopf` (`npm run kopf-verteilen` dort), hier **nie von Hand ändern**
-  (Prüfsumme in Build und Test); Änderungswünsche dort umsetzen, lokale Ergänzungen nur im eigenen
-  CSS. Farbschema: **Standard dunkel**, unabhängig von `prefers-color-scheme` – genau ein Block
-  `:root:not([data-farbschema="hell"])` mit den dunklen Werten wie die Startseite (#071a1b / #0c2b2d /
-  Text #e9efed), `:root` trägt die hellen; kein `prefers-color-scheme` für Farben (prüft
-  `scripts/check-build.mjs`). Der Schalter der Kopfleiste speichert die Wahl im localStorage
-  (`farbschema`, keine Cookies); `public/farbschema.js` (byte-gleich mit dem Modul) setzt sie vor dem
-  CSS (kein Aufblitzen). Fußzeile: © Jahr Thorsten Dusberger, Satz „Verarbeitung lokal …“, Lizenzen,
-  Impressum, Datenschutz. Inhaltsbreite wächst bis 1600 px.
-  Schriften lokal (Überschriften und Marke Source Serif 4 nur 400/600, alles andere Inter
-  400/500/600), Zielgrößen ≥ 44 px, Kontrast ≥ 4,5:1 in beiden Schemata.
+- **Design** wie ../metadaten: Petrol #0F3B3D, Kupfer #9A5414, nur **helles Erscheinungsbild**
+  (seit Auftrag 09 der Startseite kein Dunkelmodus mehr: kein `data-farbschema`, kein
+  `farbschema.js`, kein `prefers-color-scheme`; prüft `scripts/check-build.mjs`). **Kopfleiste** (Logo
+  „Schlüsselloch“, Marke „Dusberger · Tools“, „Werkzeuge ▾“, Quellcode → eigenes Repository, Über mich,
+  Kontakt, helles Vollbild-Menü unter 1000 px, mitlaufend als schmale Glasleiste) kommt aus dem
+  gemeinsamen Modul `src/gemeinsam/kopf/` – Kopie aus `../dusberger-com/gemeinsam/kopf`
+  (`npm run kopf-verteilen` dort), hier **nie von Hand ändern** (Prüfsumme in Build und Test);
+  Änderungswünsche dort umsetzen, lokale Ergänzungen nur im eigenen CSS. Fußzeile: © Jahr Thorsten
+  Dusberger, Satz „Verarbeitung lokal …“, Lizenzen, Impressum, Datenschutz. Inhaltsbreite wächst bis
+  1600 px. Schriften lokal (Überschriften Source Serif 4 nur 400/600, Marke der Kopfleiste Outfit 500,
+  alles andere Inter 400/500/600), Zielgrößen ≥ 44 px, Kontrast ≥ 4,5:1.
 
 ## Tests
 

@@ -74,12 +74,11 @@ src/formate/ooxml.ts      Paket, core/app, Programmsignaturen, freie Schriften, 
 src/formate/docx.ts       Word: Absatz-Scanner (rsid, paraId, Schriften je Lauf, Überschriften), Merkmale 5, 6, 8
 src/formate/pptx.ts, xlsx.ts, pdf.ts
 src/formate/xml.ts, bytes.ts   Helfer (aus ../metadaten übernommen)
-src/gemeinsam/kopf/       Gemeinsame Kopfleiste aller Seiten (Logo, „Werkzeuge ▾“, Über mich, Kontakt, Hell/Dunkel,
-                          Vollbild-Menü; mitlaufend: beim Herunterscrollen aus-, beim Hochscrollen eingeblendet;
+src/gemeinsam/kopf/       Gemeinsame Kopfleiste aller Seiten (Logo, „Dusberger · Tools“, „Werkzeuge ▾“, Quellcode, Über mich,
+                          Kontakt, Vollbild-Menü; mitlaufend: beim Herunterscrollen aus-, beim Hochscrollen eingeblendet;
                           Knopf „Nach oben“ nach mehr als einer Fensterhöhe). Kopie aus ../dusberger-com („npm run kopf-verteilen“) – hier NICHT
                           ändern; PRUEFSUMME.txt wird in Build und Test geprüft
-public/farbschema.js      = src/gemeinsam/kopf/farbschema.js: gespeicherte Wahl Hell/Dunkel vor dem CSS setzen
-src/icons.ts, src/style.css    wie ../metadaten (Petrol & Kupfer, Standard dunkel, hell über den Schalter, Schriften lokal)
+src/icons.ts, src/style.css    wie ../metadaten (Petrol & Kupfer, nur hell, Schriften lokal)
 vite.config.ts            Build; Kopfleiste, Jahr, Symbole und Lizenztexte in index.html
 scripts/check-build.mjs   dist/: keine externen Ressourcen, CSP-tauglich, genau ein Skript, keine Download-Funktion
 vercel.json               Header, CSP (connect-src 'none'), Cache-Regeln – identisch zu ../metadaten
@@ -112,13 +111,12 @@ npm test           # baut und führt alle Tests aus (Windows, Edge, Microsoft Of
 - **Gemeinsame Kopfleiste:** Prüfsumme der Kopie `src/gemeinsam/kopf` (mit Gegenprobe), Logo,
   Aufklappmenü „Werkzeuge“ mit allen Kategorien und diesem Werkzeug als aktuell (`aria-current="page"`),
   „Über mich“/„Kontakt“ auf www.dusberger.com, keine Sprachwahl, Escape/Klick außerhalb, unter 1000 px nur
-  Logo und „Menü“ mit Vollbild-Menü (Hell/Dunkel, Fokusfalle), keine CSP-Verstöße und externen Anfragen.
+  Logo und „Menü“ mit Vollbild-Menü (Fokusfalle), keine CSP-Verstöße und externen Anfragen.
 - **Oberfläche (Edge headless):** über `tests/vercel-server.mjs` mit den Headern aus `vercel.json`.
   Ganzer Ablauf mit Klicks und Ziehen/Ablegen, Texte, Stufen, Fundstellen, Hinweis und Links; keine
   CSP-Verstöße, keine externen Anfragen, keine Konsolenfehler; Kontrast, Zielgrößen ≥ 44 px, kein
-  Überlauf bei 375–3840 px; Standard dunkel unabhängig vom System (vollständig, Kontrast in beiden
-  Schemata, auch mit geöffneten Menüs), Schalter Hell/Dunkel mit gespeicherter Wahl, kein Aufblitzen,
-  ohne JavaScript dunkel, Logo, Fokusring, Fußzeile.
+  Überlauf bei 375–3840 px; nur hell, unabhängig vom System (Kontrast auch mit geöffneten Menüs),
+  kein Hell/Dunkel-Schalter, alter gespeicherter Wert wird gelöscht, Logo, Fokusring, Fußzeile.
   Screenshots unter `tests/.tmp/screenshots`.
 - **Feinheiten (Auftrag 08, `tests/feinheiten.test.mjs`):** Fußzeile bei kurzem Inhalt am unteren
   Fensterrand, bei langem am Seitenende; mitlaufende Kopfleiste mit Ergebnis aus Testdateien (aus- und

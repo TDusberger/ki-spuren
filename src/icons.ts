@@ -29,4 +29,4 @@ export function icon(name: IconName, klasse = "icon"): string {
 export const ART_ICON: Record<Art, IconName> = { dokument: "dokument", tabelle: "tabelle", praesentation: "praesentation", pdf: "pdf" };
 export const STUFE_ICON: Record<Stufe, IconName> = { unauffaellig: "haken", auffaellig: "ausrufe", deutlich: "warnung" };
 
-// Logo „Schlüsselloch“ und Hell/Dunkel-Symbole kommen aus der gemeinsamen Kopfleiste (src/gemeinsam/kopf).
+// Logo „Schlüsselloch“ kommt aus der gemeinsamen Kopfleiste (src/gemeinsam/kopf).
