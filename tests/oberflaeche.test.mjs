@@ -396,8 +396,8 @@ export async function ausfuehren() {
     g.pruefe("Keine CSP-Verstöße", !verstoesse.length, verstoesse.join(" | "));
     g.pruefe("Keine externen Anfragen (nur der eigene Server)", !u.extern.length, u.extern.join(", "));
     g.pruefe("Keine Konsolenfehler oder -warnungen, keine Skriptfehler", !u.konsole.length && !u.fehler.length, [...u.konsole, ...u.fehler].join(" | "));
-    g.pruefe("Server sah nur GET auf /, /assets/… und /favicon.svg – kein Upload, keine 404 (kein farbschema.js mehr)",
-      server.protokoll.every((a) => a.methode === "GET" && a.status === 200 && (a.pfad === "/" || a.pfad.startsWith("/assets/") || a.pfad === "/favicon.svg")), JSON.stringify(server.protokoll.filter((a) => !(a.methode === "GET" && a.status === 200))));
+    g.pruefe("Server sah nur GET auf /, /assets/…, /favicon.svg, /favicon.ico und /apple-touch-icon.png – kein Upload, keine 404 (kein farbschema.js mehr)",
+      server.protokoll.every((a) => a.methode === "GET" && a.status === 200 && (a.pfad === "/" || a.pfad.startsWith("/assets/") || ["/favicon.svg", "/favicon.ico", "/apple-touch-icon.png"].includes(a.pfad))), JSON.stringify(server.protokoll.filter((a) => !(a.methode === "GET" && a.status === 200))));
     await ctx.close();
 
     g.abschnitt("Darstellung, Kontrast, Zielgrößen (375 und 1280 px), Kopfleiste eingeschlossen – helles Erscheinungsbild auch bei dunklem System");

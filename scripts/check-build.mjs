@@ -65,7 +65,7 @@ for (const d of dateien.filter((d) => /\.js$/.test(d))) {
 const js = dateien.filter((d) => /^assets\/.*\.js$/.test(d));
 if (js.length !== 1) fehler(`${js.length} Skriptdateien in assets/, erwartet genau 1`);
 for (const d of js) if (/createObjectURL|\.download\s*=|showSaveFilePicker/.test(text(d))) fehler(`${d}: Download-/Speicherfunktion gefunden – das Werkzeug ändert keine Dateien`);
-for (const d of ["favicon.svg", "favicon.ico"]) if (!dateien.includes(d)) fehler(`Pflichtdatei fehlt: ${d}`);
+for (const d of ["favicon.svg", "favicon.ico", "apple-touch-icon.png"]) if (!dateien.includes(d)) fehler(`Pflichtdatei fehlt: ${d}`);
 for (const d of dateien) if (d.split("/").pop() === ".htaccess") fehler(`${d}: .htaccess gehört nicht in dist (Hosting auf Vercel)`);
 // Schriften wie auf www.dusberger.com: Inter und Outfit (300/500), kein Source Serif 4 und kein Space Grotesk mehr
 for (const d of dateien) if (/space-?grotesk|source-serif/i.test(d)) fehler(`${d}: Space-Grotesk- oder Source-Serif-Datei in dist`);
