@@ -45,13 +45,13 @@ export async function ausfuehren() {
   g.pruefe("Kein /farbschema.js mehr (weder Datei noch Cache-Regel)", !dateien.includes("/farbschema.js") && !JSON.stringify(VERCEL_JSON).includes("farbschema"));
   {
     // Eigenes Icon (Auftrag 11, erzeugt in dusberger-com mit npm run werkzeug-icons): Favicon vereinfacht –
-    // Werkzeugzeichen „lupe-funke“ weiß auf Schieferblau; Apple-Touch-Icon mit Schlüsselloch und Abzeichen
+    // Werkzeugzeichen „funken“ weiß auf Schieferblau; Apple-Touch-Icon mit Schlüsselloch und Abzeichen
     const svg = readFileSync(join(PROJEKT, "public", "favicon.svg"), "utf8"), ico = readFileSync(join(PROJEKT, "public", "favicon.ico"));
     const apple = readFileSync(join(PROJEKT, "public", "apple-touch-icon.png"));
     const icoBilder = [0, 1].map((i) => { const e = 6 + 16 * i, n = ico.readUInt32LE(e + 8), o = ico.readUInt32LE(e + 12); return { kante: ico[e], png: ico.subarray(o, o + n) }; });
     const pngMasse = (b) => b.readUInt32BE(0) === 0x89504e47 ? [b.readUInt32BE(16), b.readUInt32BE(20)].join("×") : null;
-    g.pruefe("Favicon: eigenes Werkzeugzeichen „lupe-funke“ weiß auf Schieferblau (#1F3A5F), kein Petrol/Kupfer",
-      svg.includes('data-zeichen="lupe-funke"') && svg.includes('fill="#1f3a5f"') && svg.includes("#ffffff") && !/#0f3b3d|#e8b98a/i.test(svg), svg.slice(0, 120));
+    g.pruefe("Favicon: eigenes Werkzeugzeichen „funken“ weiß auf Schieferblau (#1F3A5F), kein Petrol/Kupfer",
+      svg.includes('data-zeichen="funken"') && svg.includes('fill="#1f3a5f"') && svg.includes("#ffffff") && !/#0f3b3d|#e8b98a/i.test(svg), svg.slice(0, 120));
     g.pruefe("favicon.ico enthält 16×16 und 32×32 (PNG)", ico.readUInt16LE(2) === 1 && ico.readUInt16LE(4) === 2 &&
       icoBilder.map((b) => `${b.kante}:${pngMasse(b.png)}`).join() === "16:16×16,32:32×32", icoBilder.map((b) => `${b.kante}:${pngMasse(b.png)}`).join());
     g.pruefe("apple-touch-icon.png: PNG 180×180", pngMasse(apple) === "180×180", pngMasse(apple));

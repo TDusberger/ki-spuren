@@ -3,7 +3,7 @@ import { readFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { icon, type IconName } from "./src/icons.ts";
 // Gemeinsame Kopfleiste (Kopie aus dusberger-com, nicht von Hand ändern – siehe src/gemeinsam/kopf/LIESMICH.md)
-import { kopfHtml, quellcodeLinkHtml } from "./src/gemeinsam/kopf/kopf.ts";
+import { fussHtml, kopfHtml } from "./src/gemeinsam/kopf/kopf.ts";
 
 const WURZEL = import.meta.dirname;
 
@@ -28,7 +28,7 @@ function lizenzenHtml(): string {
   return `<ul class="lizenzliste">${[...eintraege, ...schriften].join("")}</ul>`;
 }
 
-/** Ersetzt {{kopf}}, {{jahr}}, {{icon:name}} und {{lizenzen}} in index.html; unbekannte Platzhalter = Build-Fehler. */
+/** Ersetzt {{kopf}}, {{fuss}} und {{icon:name}} in index.html; unbekannte Platzhalter = Build-Fehler. */
 function platzhalter(): Plugin {
   return {
     name: "platzhalter",
@@ -36,10 +36,9 @@ function platzhalter(): Plugin {
       order: "pre",
       handler: (html) =>
         html.replace(/\{\{([\w:]+)\}\}/g, (m, k: string) => {
-          if (k === "lizenzen") return lizenzenHtml();
           if (k === "kopf") return kopfHtml({ sprache: "de", aktuell: "ki-spuren" });
-          if (k === "jahr") return String(new Date().getFullYear());
-          if (k === "quellcode") return quellcodeLinkHtml("ki-spuren");
+          // Gemeinsame Fußzeile (Hinweis lokal, ©, Impressum, Datenschutz, Quellcode (MIT), Lizenzen)
+          if (k === "fuss") return fussHtml({ aktuell: "ki-spuren", lizenzen: lizenzenHtml() });
           if (k.startsWith("icon:")) return icon(k.slice(5) as IconName);
           throw new Error(`Unbekannter Platzhalter ${m} in index.html`);
         }),

@@ -208,7 +208,7 @@ async function farbschemaUndBreite(g, browser, basis, ergebnisLaden) {
     const pg = await c.newPage();
     await pg.goto(basis);
     const ringe = [];
-    for (const sel of ["#auswaehlen", "#werkzeuge-knopf", ".dk-pill--kontakt", ".fuss__nav a"]) {
+    for (const sel of ["#auswaehlen", "#werkzeuge-knopf", ".dk-pill--kontakt", ".dk-fuss__nav a"]) {
       await pg.keyboard.press("Tab"); // Tastaturbedienung – danach zeigt auch focus() den Ring (:focus-visible)
       await pg.focus(sel);
       ringe.push(await pg.evaluate(fokusMessen, sel));
@@ -278,25 +278,25 @@ export async function ausfuehren() {
     g.pruefe("Fester Hinweis im leeren Zustand: wie, nicht wer; Konverter; Offenlegung", einordnung.includes(HINWEIS_1) && einordnung.includes(HINWEIS_2), einordnung);
     const meta = await page.$eval("#link-metadaten", (a) => ({ href: a.getAttribute("href"), text: a.textContent.trim() }));
     g.pruefe("Link „Metadaten neutralisieren“ auf https://metadaten.dusberger.com", meta.href === "https://metadaten.dusberger.com" && meta.text === "Metadaten neutralisieren", JSON.stringify(meta));
-    const fussText = norm(await page.textContent(".fuss"));
-    g.pruefe("Fußzeile wie auf der Startseite: „© <Jahr> Thorsten Dusberger“, Lizenzen, kein „Fragen, Fehler …“-Satz",
-      norm(await page.textContent(".fuss__copy")) === `© ${new Date().getFullYear()} Thorsten Dusberger` && norm(await page.textContent("#lizenzen > summary")) === "Lizenzen" && !/Fragen, Fehler/.test(fussText), fussText.slice(0, 200));
-    const links = await page.$$eval(".fuss__nav a", (l) => l.map((a) => ({ href: a.getAttribute("href"), text: a.textContent.trim(), target: a.target, rel: a.rel })));
+    const fussText = norm(await page.textContent(".dk-fuss"));
+    g.pruefe("Gemeinsame Fußzeile aus dem Kopf-Modul (genau eine, .dk-fuss): „© <Jahr> Thorsten Dusberger“, Lizenzen, kein „Fragen, Fehler …“-Satz",
+      (await page.locator("footer").count()) === 1 && (await page.locator("footer.dk-fuss").count()) === 1 && norm(await page.textContent(".dk-fuss__copy")) === `© ${new Date().getFullYear()} Thorsten Dusberger` && norm(await page.textContent("#lizenzen > summary")) === "Lizenzen" && !/Fragen, Fehler/.test(fussText), fussText.slice(0, 200));
+    const links = await page.$$eval(".dk-fuss__nav a", (l) => l.map((a) => ({ href: a.getAttribute("href"), text: a.textContent.trim(), target: a.target, rel: a.rel })));
     g.pruefe("Fußzeile: „Verarbeitung lokal im Browser – keine Übertragung, kein Tracking.“, Impressum und Datenschutz auf www.dusberger.com (neuer Tab, noopener)",
-      norm(await page.textContent(".fuss__text")) === "Verarbeitung lokal im Browser – keine Übertragung, kein Tracking." &&
+      norm(await page.textContent(".dk-fuss__hinweis")) === "Verarbeitung lokal im Browser – keine Übertragung, kein Tracking." &&
         links.map((l) => `${l.text}=${l.href}`).join() === "Impressum=https://www.dusberger.com/impressum/,Datenschutz=https://www.dusberger.com/datenschutz/" && links.every((l) => l.target === "_blank" && l.rel.includes("noopener")), JSON.stringify(links));
     {
       // Link „Quellcode (MIT)“ neben „Lizenzen“, Adresse aus apps.ts, selber Tab, Kontrast
       const { APPS } = await import("../src/gemeinsam/kopf/apps.ts");
       const soll = APPS.find((a) => a.id === "ki-spuren").quellcode;
-      const q = await page.$$eval(".fuss a.fuss__quellcode", (l) => l.map((a) => ({ text: a.textContent.trim(), href: a.getAttribute("href"), target: a.getAttribute("target"), rel: a.rel,
-        nachLizenzen: a.previousElementSibling?.id === "lizenzen", hoehe: a.getBoundingClientRect().height })));
-      g.pruefe(`Fußzeile: „Quellcode (MIT)“ direkt nach „Lizenzen“, Link auf ${soll} (aus apps.ts), selber Tab, rel="noopener", Ziel ≥ 44 px`,
-        soll === "https://github.com/TDusberger/ki-spuren" && q.length === 1 && q[0].text === "Quellcode (MIT)" && q[0].href === soll && q[0].target === null && q[0].rel === "noopener" && q[0].nachLizenzen && q[0].hoehe >= 44, JSON.stringify(q));
+      const q = await page.$$eval(".dk-fuss a[href*='github.com']", (l) => l.map((a) => ({ text: a.textContent.trim(), href: a.getAttribute("href"), target: a.getAttribute("target"), rel: a.rel,
+        vorLizenzen: a.nextElementSibling?.id === "lizenzen", hoehe: a.getBoundingClientRect().height })));
+      g.pruefe(`Fußzeile: „Quellcode (MIT)“ direkt vor „Lizenzen“, Link auf ${soll} (aus apps.ts), selber Tab, rel="noopener", Ziel ≥ 44 px`,
+        soll === "https://github.com/TDusberger/ki-spuren" && q.length === 1 && q[0].text === "Quellcode (MIT)" && q[0].href === soll && q[0].target === null && q[0].rel === "noopener" && q[0].vorLizenzen && q[0].hoehe >= 44, JSON.stringify(q));
       for (const schema of ["hell"]) {
         const f = await page.evaluate(() => {
           const hex = (c) => "#" + c.match(/\d+/g).slice(0, 3).map((n) => (+n).toString(16).padStart(2, "0")).join("");
-          let e = document.querySelector(".fuss__quellcode"), hg = "rgba(0, 0, 0, 0)";
+          let e = document.querySelector(".dk-fuss a[href*='github.com']"), hg = "rgba(0, 0, 0, 0)";
           const fg = getComputedStyle(e).color;
           while (e && /rgba\(0, 0, 0, 0\)|transparent/.test(hg)) { hg = getComputedStyle(e).backgroundColor; e = e.parentElement; }
           return { fg: hex(fg), hg: hex(hg) };

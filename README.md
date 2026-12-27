@@ -66,7 +66,7 @@ und Metadaten-Streams werden entpackt, Seiteninhalte nicht. Verschlüsselte PDFs
 ## Aufbau
 
 ```
-index.html                Seitengerüst (Platzhalter Kopfleiste, leer/Ergebnis, fester Hinweis, Fußzeile)
+index.html                Seitengerüst (Platzhalter Kopfleiste, leer/Ergebnis, fester Hinweis, Fußzeile aus dem Modul: fussHtml)
 src/main.ts               Oberfläche und Ablauf (ohne innerHTML für Nutzerdaten)
 src/modell.ts             Stufe, Fund, Merkmal, Prüfung, Zusammenfassung in Worten
 src/formate/index.ts      Erkennung am Inhalt, Zuordnung zur Prüfung
