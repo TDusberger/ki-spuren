@@ -1,7 +1,7 @@
 // Prüft dist/ nach dem Build (npm run build):
 //  1) keine externen Ressourcen – erlaubt sind nur Navigationslinks (<a>) auf www.dusberger.com
 //     (Kopfleiste, Impressum, Datenschutz) und auf die fertigen Werkzeuge (gemeinsame Kopfleiste;
-//     darunter der Link „Metadaten neutralisieren“ auf metadaten.dusberger.com)
+//     darunter der Link „Metadaten entfernen →“ auf metadaten.dusberger.com)
 //  2) CSP-tauglich: kein Inline-Skript, kein <style>, keine style-Attribute, keine data:-URLs,
 //     kein eval / new Function (CSP ohne 'unsafe-inline' / 'unsafe-eval')
 //  3) keine offenen Platzhalter ({{…}}), Lizenzen eingesetzt

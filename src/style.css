@@ -205,12 +205,13 @@ a:hover { color: var(--link-hover); }
 .fund__erklaerung { font-size: 14px; }
 
 /* Fester Hinweis */
-.einordnung { display: flex; flex-direction: column; gap: 8px; padding: 18px 24px; background: var(--flaeche); border: 1px solid var(--rand); border-radius: 16px; font-size: 15px; }
+/* Klein wie Nebentext (Auftrag 15): eine Zeile aus Symbol, Text und Link; der Link bleibt ein 44-px-Ziel */
+.einordnung { display: flex; flex-wrap: wrap; align-items: center; gap: 0 12px; padding: 6px 16px; background: var(--flaeche); border: 1px solid var(--rand); border-radius: 12px; font-size: 14px; line-height: 1.45; color: var(--text-leise); }
+.einordnung > .icon { flex: none; width: 18px; height: 18px; color: var(--icon); }
 .einordnung p { margin: 0; }
-.einordnung__titel { margin: 0 0 2px; display: flex; align-items: center; gap: 8px; font-family: var(--schrift-titel); font-weight: 500; font-size: 17px; line-height: 1.3; }
-.einordnung__titel .icon { color: var(--icon); }
-.einordnung__link { color: var(--text-leise); }
-.einordnung__link a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; }
+.einordnung .einordnung__text { flex: 1 1 40ch; max-width: none; padding-block: 6px; } /* ohne die allgemeine Höchstbreite von 75ch: so wenig Zeilen wie möglich */
+.einordnung__link { flex: none; }
+.einordnung__link a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; white-space: nowrap; }
 
 /* ---------- Fußzeile ---------- */
 /* Gemeinsame Fußzeile aus dem Kopf-Modul (.dk-fuss in kopf.css) */
@@ -225,7 +226,8 @@ a:hover { color: var(--link-hover); }
 
 @media (max-width: 640px) {
   .ablage { min-height: 240px; padding: 28px 16px; }
-  .uebersicht, .einordnung { padding: 16px; }
+  .uebersicht { padding: 16px; }
+  .einordnung { padding: 4px 12px; }
   .karte__kopf { padding: 12px 12px 12px 14px; gap: 10px; flex-wrap: wrap; }
   .karte__status { width: 100%; padding-left: 54px; justify-content: space-between; }
   .karte__inhalt { padding: 16px 14px 16px; }

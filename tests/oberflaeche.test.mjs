@@ -1,6 +1,6 @@
 // Oberfläche in Edge (headless) über den Vercel-nahen Testserver (Header aus vercel.json).
 // Ablauf leer → Ergebnis mit echten Klicks und Ziehen/Ablegen; Zusammenfassung, Stufen, Fundstellen,
-// fester Hinweis, Link „Metadaten neutralisieren“. Außerdem: CSP-Verstöße, externe Anfragen,
+// fester Hinweis, Link „Metadaten entfernen →“. Außerdem: CSP-Verstöße, externe Anfragen,
 // Konsolenfehler, Kontrast im (einzigen) hellen Erscheinungsbild – Hell/Dunkel ist mit Auftrag 09 entfallen,
 // Schalter Hell/Dunkel der gemeinsamen Kopfleiste, kein Aufblitzen, Fußzeile,
 // Logo, Fokusring, Zielgrößen ≥ 44 px, kein waagerechter Überlauf (375–3840 px),
@@ -96,8 +96,8 @@ async function ueberwachen(ctx, page, basis) {
   return u;
 }
 
-export const HINWEIS_1 = "Die Merkmale zeigen, wie eine Datei erzeugt wurde, nicht, wer den Text geschrieben hat. Auch Konverter (LibreOffice, Google Docs, Pages, Exporte aus Fachsoftware) hinterlassen solche Spuren.";
-export const HINWEIS_2 = "Wo die Nutzung von KI offengelegt werden muss, ersetzt das Entfernen von Spuren die Offenlegung nicht.";
+export const HINWEIS_1 = "Die Prüfung zeigt, wie eine Datei erzeugt wurde – nicht, wer den Text geschrieben hat. Auch Konverter hinterlassen Spuren.";
+export const HINWEIS_2 = "Wo KI-Nutzung offengelegt werden muss, ersetzt das Entfernen von Spuren die Offenlegung nicht.";
 
 /** Früher gespeicherter Wert des entfallenen Hell/Dunkel-Schalters (wird von der Kopfleiste gelöscht). Auf
  *  about:blank wirft localStorage – deshalb try/catch. */
@@ -277,7 +277,25 @@ export async function ausfuehren() {
     const einordnung = norm(await page.textContent("#einordnung"));
     g.pruefe("Fester Hinweis im leeren Zustand: wie, nicht wer; Konverter; Offenlegung", einordnung.includes(HINWEIS_1) && einordnung.includes(HINWEIS_2), einordnung);
     const meta = await page.$eval("#link-metadaten", (a) => ({ href: a.getAttribute("href"), text: a.textContent.trim() }));
-    g.pruefe("Link „Metadaten neutralisieren“ auf https://metadaten.dusberger.com", meta.href === "https://metadaten.dusberger.com" && meta.text === "Metadaten neutralisieren", JSON.stringify(meta));
+    g.pruefe("Link „Metadaten entfernen →“ (Pfeil nicht abtrennbar) auf https://metadaten.dusberger.com", meta.href === "https://metadaten.dusberger.com" && meta.text === "Metadaten entfernen\u00a0→", JSON.stringify(meta));
+    // Auftrag 15: Bei Full HD (Fenster 1920 × 940) ist die Fußzeile der Startansicht ohne Scrollen vollständig sichtbar;
+    // bei 1280 × 800 und 375 × 812 darf es nicht schlechter werden als vorher (Unterkante 1049 bzw. 1328 px)
+    {
+      const vorher = page.viewportSize(), m = {};
+      for (const [w, hh] of [[1920, 940], [1280, 800], [375, 812]]) {
+        await page.setViewportSize({ width: w, height: hh });
+        await page.evaluate(() => scrollTo(0, 0));
+        m[`${w}`] = await page.evaluate(() => { const u = document.querySelector(".dk-unterzeile");
+          return { fussUnten: Math.round(document.querySelector("footer.dk-fuss").getBoundingClientRect().bottom + scrollY), vh: innerHeight,
+            unterzeile: Math.round(u.getBoundingClientRect().height / parseFloat(getComputedStyle(u).lineHeight)), einordnung: Math.round(document.getElementById("einordnung").getBoundingClientRect().height) }; });
+      }
+      await page.setViewportSize(vorher);
+      g.pruefe("1920 × 940: Fußzeile der Startansicht ohne Scrollen vollständig sichtbar", m[1920].fussUnten <= m[1920].vh, JSON.stringify(m[1920]));
+      g.pruefe("Unterzeile ab 1280 px höchstens zwei Zeilen; Hinweis „Was die Prüfung zeigt“ flach (≤ 100 px ab 1280 px)",
+        m[1920].unterzeile <= 2 && m[1280].unterzeile <= 2 && m[1920].einordnung <= 100 && m[1280].einordnung <= 100, JSON.stringify(m));
+      g.pruefe("1280 × 800 und 375 × 812: nicht schlechter als vorher (Fußzeile endet höher als 1049 bzw. 1328 px)", m[1280].fussUnten < 1049 && m[375].fussUnten < 1328,
+        `1280: ${m[1280].fussUnten}, 375: ${m[375].fussUnten}`);
+    }
     const fussText = norm(await page.textContent(".dk-fuss"));
     g.pruefe("Gemeinsame Fußzeile aus dem Kopf-Modul (genau eine, .dk-fuss): „© <Jahr> Thorsten Dusberger“, Lizenzen, kein „Fragen, Fehler …“-Satz",
       (await page.locator("footer").count()) === 1 && (await page.locator("footer.dk-fuss").count()) === 1 && norm(await page.textContent(".dk-fuss__copy")) === `© ${new Date().getFullYear()} Thorsten Dusberger` && norm(await page.textContent("#lizenzen > summary")) === "Lizenzen" && !/Fragen, Fehler/.test(fussText), fussText.slice(0, 200));

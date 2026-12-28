@@ -22,7 +22,7 @@
     <main class="haupt dk-inhalt dk-haupt" id="haupt" tabindex="-1">
       <div class="dk-seitenkopf">
         <h1 class="dk-seitentitel">KI-Spuren-Check</h1>
-        <p class="dk-unterzeile">Zeigt, ob eine Office-Datei oder PDF technische Spuren einer automatischen Erzeugung trägt – etwa durch ein Skript, ein KI-Werkzeug oder einen Konverter. Geprüft wird die Datei, nicht der Text.</p>
+        <p class="dk-unterzeile">Zeigt technische Spuren automatischer Erzeugung in Office-Dateien und PDFs – etwa durch KI-Werkzeuge, Skripte oder Konverter. Geprüft wird die Datei, nicht der Text.</p>
       </div>
 
       <!-- Zustand a) leer -->
@@ -57,11 +57,10 @@
       </section>
 
       <!-- Fester Hinweis (beide Zustände) -->
-      <aside class="einordnung" id="einordnung" aria-labelledby="einordnung-titel">
-        <h2 class="einordnung__titel" id="einordnung-titel">{{icon:info}}<span>Was die Prüfung zeigt – und was nicht</span></h2>
-        <p>Die Merkmale zeigen, <b>wie</b> eine Datei erzeugt wurde, nicht, <b>wer</b> den Text geschrieben hat. Auch Konverter (LibreOffice, Google Docs, Pages, Exporte aus Fachsoftware) hinterlassen solche Spuren.</p>
-        <p>Wo die Nutzung von KI offengelegt werden muss, ersetzt das Entfernen von Spuren die Offenlegung nicht.</p>
-        <p class="einordnung__link"><a href="https://metadaten.dusberger.com" id="link-metadaten">Metadaten neutralisieren</a><span> – Autor, Programm, Zeiten und weitere Angaben mit dem Werkzeug „Metadaten entfernen“ aus Dateien löschen.</span></p>
+      <aside class="einordnung" id="einordnung" aria-label="Was die Prüfung zeigt – und was nicht">
+        {{icon:info}}
+        <p class="einordnung__text">Die Prüfung zeigt, <b>wie</b> eine Datei erzeugt wurde – nicht, <b>wer</b> den Text geschrieben hat. Auch Konverter hinterlassen Spuren. Wo KI-Nutzung offengelegt werden muss, ersetzt das Entfernen von Spuren die Offenlegung nicht.</p>
+        <p class="einordnung__link">Spuren entfernen: <a href="https://metadaten.dusberger.com" id="link-metadaten">Metadaten entfernen&nbsp;→</a></p>
       </aside>
     </main>
 
